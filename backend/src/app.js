@@ -1,0 +1,17 @@
+// app js ke 2 kaam ser ver ko start karna hai aur database se connect karna hai
+dotenv = require("dotenv");
+dotenv.config();
+
+const express = require("express");
+const cookies = require("cookie-parser");
+const connectToDB = require("./config/database");
+const authRoutes = require("./routes/auth.routes");
+
+connectToDB();
+
+const app = express();
+app.use(express.json());
+app.use(cookies()); // Move this line above the routes
+app.use("/api/auth", authRoutes);
+
+module.exports = app;
