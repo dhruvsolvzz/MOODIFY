@@ -74,16 +74,10 @@ const getMeController = async (req, res) => {
 }
 
 const logoutController = async (req, res) => {
+
   try {
 
     const token = req.cookies?.token;
-
-    const isTokenBlacklisted = await BlacklistModel.findOne({ token });
-    if (isTokenBlacklisted) {
-      return res.status(400).json({
-        message: "Token is already blacklisted"
-      });
-    }
 
     if (!token) {
       return res.status(400).json({
@@ -91,10 +85,22 @@ const logoutController = async (req, res) => {
       });
     }
 
-    // blacklist
-    await BlacklistModel.create({ token });
+    // decode token
+    const decoded = jwt.decode(token);
 
-    // cookie clear
+    // expiry calculate
+    const expiresIn =
+      decoded.exp - Math.floor(Date.now() / 1000);
+
+    // save in redis
+    await redisClient.set(
+      token,
+      Date.now().toString(),
+      "EX",
+      expiresIn
+    );
+
+    // clear cookie
     res.clearCookie("token");
 
     res.status(200).json({
@@ -110,7 +116,7 @@ const logoutController = async (req, res) => {
     });
 
   }
-};
 
+};
 
 module.exports = { registerController, loginController, getMeController , logoutController };

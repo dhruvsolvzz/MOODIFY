@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const BlacklistModel = require("../models/blacklist.model");
+const redisClient = require("../config/redis");
 
 const authMiddleware = async (req, res, next) => {
     const token = req.cookies?.token;
@@ -11,7 +12,7 @@ const authMiddleware = async (req, res, next) => {
     }
 
     // Check if token is blacklisted
-    const isBlacklisted = await BlacklistModel.findOne({ token });
+    const isBlacklisted = await redisClient.get(token);
     if (isBlacklisted) {
         return res.status(401).json({
             message: "Token is blacklisted"
