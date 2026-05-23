@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router";
 import "../../shared/form/form.scss";
+import { Link } from "react-router";
  
 
 const Login = () => {
@@ -27,6 +28,9 @@ const Login = () => {
             <button type="submit">Login</button>
           </form>
         </div>
+        <p>
+            Create A new Account ? <Link to="/register">Register</Link>
+        </p>
       </div>
     </main>
   );

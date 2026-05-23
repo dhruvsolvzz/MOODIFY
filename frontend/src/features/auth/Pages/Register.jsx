@@ -3,7 +3,6 @@ import { useNavigate } from "react-router";
 import "../../shared/form/form.scss";
 import Login from "./Login";
 import { Link } from "react-router";
- 
 
 const Register = () => {
   const navigate = useNavigate();
@@ -29,10 +28,9 @@ const Register = () => {
             <button type="submit">Register</button>
           </form>
         </div>
-       <p>
-  Already Registered ?{" "}
-  <Link to="/login">Login</Link>
-</p>
+        <p>
+          Already Registered ? <Link to="/login">Login</Link>
+        </p>
       </div>
     </main>
   );
