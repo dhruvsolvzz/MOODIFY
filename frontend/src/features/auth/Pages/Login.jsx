@@ -1,35 +1,65 @@
-import React from "react";
-import { useNavigate } from "react-router";
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router";
 import "../../shared/form/form.scss";
-import { Link } from "react-router";
- 
+import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const { loading, handleLogin } = useAuth();
+
+  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const onSubmitHandler = async (e) => {
     e.preventDefault();
 
-    // login logic here
+    try {
+      await handleLogin({ email, password });
 
-    navigate("/");
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
     <main className="login-page">
       <div className="form-container">
         <p>Login Form :-</p>
+
         <div>
-          <form onSubmit={handleLogin}>
-            <input type="text" placeholder="Enter Username or Email" />
+          <form onSubmit={onSubmitHandler}>
+            <input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              type="text"
+              placeholder="Enter  Email"
+            />
+            <input
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              type="text"
+              placeholder="Enter Username "
+            />
 
-            <input type="password" placeholder="Enter Password" />
+            <input
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              type="password"
+              placeholder="Enter Password"
+            />
 
-            <button type="submit">Login</button>
+            <button type="submit" disabled={loading}>
+              {loading ? "Loading..." : "Login"}
+            </button>
           </form>
         </div>
+
         <p>
-            Create A new Account ? <Link to="/register">Register</Link>
+          Create A new Account ?{" "}
+          <Link to="/register">Register</Link>
         </p>
       </div>
     </main>

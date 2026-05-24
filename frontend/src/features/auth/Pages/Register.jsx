@@ -1,33 +1,65 @@
-import React from "react";
-import { useNavigate } from "react-router";
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router";
 import "../../shared/form/form.scss";
-import Login from "./Login";
-import { Link } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 const Register = () => {
   const navigate = useNavigate();
 
-  const handleRegister = (e) => {
+  const { loading, handleRegister } = useAuth();
+
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const onSubmitHandler = async (e) => {
     e.preventDefault();
 
-    // login logic here
+    try {
+      await handleRegister({
+        username,
+        email,
+        password,
+      });
 
-    navigate("/login");
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
     <main className="login-page">
       <div className="form-container">
         <p>Register Form :-</p>
-        <div>
-          <form onSubmit={handleRegister}>
-            <input type="text" placeholder="Enter Email" />
-            <input type="text" placeholder="Enter Username" />
-            <input type="password" placeholder="Enter Password" />
 
-            <button type="submit">Register</button>
-          </form>
-        </div>
+        <form onSubmit={onSubmitHandler}>
+          <input
+            type="email"
+            placeholder="Enter Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <input
+            type="text"
+            placeholder="Enter Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+
+          <input
+            type="password"
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Loading..." : "Register"}
+          </button>
+        </form>
+
         <p>
           Already Registered ? <Link to="/login">Login</Link>
         </p>
