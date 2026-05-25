@@ -7,6 +7,7 @@ const express = require("express");
 const cookies = require("cookie-parser");
 const connectToDB = require("./config/database");
 const authRoutes = require("./routes/auth.routes");
+const songRoutes = require("./routes/song.routes");
 
 connectToDB();
 
@@ -18,5 +19,6 @@ app.use(cors({
 }))
 app.use(cookies()); // Move this line above the routes
 app.use("/api/auth", authRoutes);
+app.use("/api/songs", songRoutes);
 
 module.exports = app;
