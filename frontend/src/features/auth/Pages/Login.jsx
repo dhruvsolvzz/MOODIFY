@@ -16,7 +16,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      await handleLogin({ email, password });
+      await handleLogin({ username, email, password });
 
       navigate("/");
     } catch (error) {

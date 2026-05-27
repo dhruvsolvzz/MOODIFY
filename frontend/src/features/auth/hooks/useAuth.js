@@ -9,27 +9,56 @@ export const useAuth = ()=>{
 
     async function handleLogin({username , email , password}){
         setLoading(true)
-        const data = await login({username , email , password})
-         setUser(data.user)
-         setLoading(false)
+        try {
+            const data = await login({username , email , password})
+            setUser(data.user)
+            return data
+        } catch (error) {
+            console.error("Login failed", error)
+            throw error
+        } finally {
+            setLoading(false)
+        }
     }
     async function handleRegister({username , email , password}){
         setLoading(true)
-        const data = await register({username , email , password})
-         setUser(data.user)
-         setLoading(false)
+        try {
+            const data = await register({username , email , password})
+            setUser(data.user)
+            return data
+        } catch (error) {
+            console.error("Register failed", error)
+            throw error
+        } finally {
+            setLoading(false)
+        }
     }
     async function handleGetMe(){
         setLoading(true)
-        const data = await getMe()
-         setUser(data.user)
-         setLoading(false)
+        try {
+            const data = await getMe()
+            setUser(data.user)
+            return data
+        } catch (error) {
+            console.warn("GetMe failed", error)
+            setUser(null)
+            return null
+        } finally {
+            setLoading(false)
+        }
     }
     async function handleLogout(){
         setLoading(true)
-        const data = await logout()
-         setUser(data.user)
-         setLoading(false)
+        try {
+            const data = await logout()
+            setUser(data.user)
+            return data
+        } catch (error) {
+            console.error("Logout failed", error)
+            throw error
+        } finally {
+            setLoading(false)
+        }
     }
 
     useEffect(() => {
